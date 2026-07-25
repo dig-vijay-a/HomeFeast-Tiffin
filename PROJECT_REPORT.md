@@ -68,3 +68,11 @@ While the platform is functionally complete for the internship scope, moving it 
 
 ## 8. Conclusion
 The HomeFeast project successfully demonstrates the ability to architect, develop, and deploy a complex, multi-role web application. It highlights strong proficiency in frontend UI/UX design, secure backend API development, and robust database modeling, fulfilling all requirements of the Unified Mentor Internship.
+
+## 9. Demo Credentials
+To fully experience the role-based functionality of the platform, you can use the following mock accounts (all passwords are `123456`):
+
+- **Admin Account:** `admin@homefeast.com`
+- **Customer Account:** `jane@example.com`
+- **Cook Account:** `anita@example.com`
+- **Driver Account:** `driver1@example.com`

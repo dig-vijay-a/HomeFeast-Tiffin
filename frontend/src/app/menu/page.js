@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { fetchApi } from '@/lib/api';
+import { fetchApi, BASE_URL } from '@/lib/api';
 import Link from 'next/link';
 
 export default function MenuPage() {
@@ -139,9 +139,9 @@ export default function MenuPage() {
                     {filteredCooks.map(cook => (
                       <div key={cook._id} className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 group flex flex-col h-full">
                         <div className="h-24 bg-gradient-to-r from-orange-100 to-yellow-50 relative">
-                           {cook.image_url && (
-                             <img src={`http://localhost:5000${cook.image_url}`} alt={cook.business_name} className="w-full h-full object-cover opacity-80" />
-                           )}
+                           {cook.image_url ? (
+                            <img src={`${BASE_URL}${cook.image_url}`} alt={cook.business_name} className="w-full h-full object-cover opacity-80" />
+                          ) : null}
                            {/* Profile Icon Overlay */}
                            <div className="absolute -bottom-8 left-6 w-16 h-16 bg-white rounded-full p-1 shadow-md z-10">
                               <div className="w-full h-full bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-xl">

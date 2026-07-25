@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
-import { fetchApi, getUser } from '@/lib/api';
+import { fetchApi, getUser, BASE_URL } from '@/lib/api';
 import { useCart } from '@/context/CartContext';
 
 export default function CookProfilePage({ params }) {
@@ -178,7 +178,7 @@ export default function CookProfilePage({ params }) {
       {/* Banner */}
       <div className="bg-gradient-to-r from-gray-900 to-gray-800 pb-24 pt-16 relative overflow-hidden">
         {cook.image_url ? (
-          <img src={`http://localhost:5000${cook.image_url}`} alt="Cover" className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay" />
+          <img src={`${BASE_URL}${cook.image_url}`} alt="Cover" className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay" />
         ) : (
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/food.png')] opacity-5"></div>
         )}
@@ -237,7 +237,7 @@ export default function CookProfilePage({ params }) {
                     <div key={item._id} className="border border-gray-100 rounded-xl overflow-hidden hover:shadow-md transition-shadow group relative flex flex-col bg-gray-50/50">
                       {item.image_url ? (
                         <div className="h-32 w-full bg-gray-200">
-                          <img src={`http://localhost:5000${item.image_url}`} alt={item.dish_name} className="w-full h-full object-cover" />
+                          <img src={`${BASE_URL}${item.image_url}`} alt={item.dish_name} className="w-full h-full object-cover" />
                         </div>
                       ) : (
                         <div className="h-32 w-full bg-orange-100 flex items-center justify-center text-3xl">🍽️</div>

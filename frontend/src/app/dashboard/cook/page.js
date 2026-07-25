@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { fetchApi, getUser } from '@/lib/api';
+import { fetchApi, getUser, BASE_URL } from '@/lib/api';
 
 export default function CookDashboard() {
   const [activeTab, setActiveTab] = useState('menu');
@@ -269,7 +269,7 @@ export default function CookDashboard() {
                           <div key={item._id} className="border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-shadow bg-white flex flex-col">
                             {item.image_url ? (
                               <div className="w-full h-40 bg-gray-200">
-                                <img src={`http://localhost:5000${item.image_url}`} alt={item.dish_name} className="w-full h-full object-cover" />
+                                <img src={`${BASE_URL}${item.image_url}`} alt={item.dish_name} className="w-full h-full object-cover" />
                               </div>
                             ) : (
                               <div className="w-full h-40 bg-orange-100 flex items-center justify-center text-4xl">🍽️</div>
@@ -428,7 +428,7 @@ export default function CookDashboard() {
                         <div>
                           <label className="block text-sm font-bold text-gray-700 mb-2">Cover Image</label>
                           {profile.image_url && (
-                            <img src={`http://localhost:5000${profile.image_url}`} alt="Cover" className="h-32 w-full object-cover rounded-lg mb-3 shadow-sm" />
+                            <img src={`${BASE_URL}${profile.image_url}`} alt="Cover" className="h-32 w-full object-cover rounded-lg mb-3 shadow-sm" />
                           )}
                           <input type="file" accept="image/*" onChange={e => setProfileImageFile(e.target.files[0])} className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200" />
                         </div>
